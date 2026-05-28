@@ -22,16 +22,10 @@ const useOutboundClickListener = (matomoInstance: MatomoInstance): void => {
     }
 
     const { href } = target
+    const clickedUrl = new URL(href, window.location.href)
 
     // Check if the click target differs from the current hostname, meaning it's external
-    if (
-      // eslint-disable-next-line @typescript-eslint/prefer-regexp-exec
-      !href.match(
-        new RegExp(
-          `^(http://www.|https://www.|http://|https://)+(${window.location.hostname})`,
-        ),
-      )
-    ) {
+    if (clickedUrl.hostname !== window.location.hostname) {
       matomoInstance.trackLink({ href })
     }
   }
